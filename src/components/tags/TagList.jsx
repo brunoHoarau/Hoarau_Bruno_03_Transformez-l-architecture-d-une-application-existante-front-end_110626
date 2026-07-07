@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { fetchTagsThunk, createTagThunk, deleteTagThunk, selectTags, selectTagsLoading } from '../../store/slices/tagsSlice'
+import { UlTag } from './TagList.styles'
 
 export default function TagList() {
   const dispatch = useDispatch()
@@ -25,14 +26,14 @@ export default function TagList() {
         <button type="submit">Ajouter</button>
       </form>
       {loading ? <p>Chargement…</p> : (
-        <ul>
+        <UlTag>
           {tags.map(tag => (
             <li key={tag.id}>
               {tag.name}
               <button onClick={() => dispatch(deleteTagThunk(tag.id))}>✕</button>
             </li>
           ))}
-        </ul>
+        </UlTag>
       )}
     </section>
   )

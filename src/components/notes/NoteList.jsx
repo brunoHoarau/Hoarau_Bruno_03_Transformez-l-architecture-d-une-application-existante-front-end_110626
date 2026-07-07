@@ -14,7 +14,7 @@ export default function NoteList() {
 
   return (
     <section>
-      <NoteForm />
+      
       <h3>Mes notes ({notes.length})</h3>
       {error   && <p style={{ color: 'red' }}>{error}</p>}
       {loading ? <p>Chargement…</p> : (
@@ -22,6 +22,7 @@ export default function NoteList() {
           {notes.map(note => <NoteItem key={note.id} note={note} />)}
         </ul>
       )}
+      <NoteForm />
     </section>
   )
 }

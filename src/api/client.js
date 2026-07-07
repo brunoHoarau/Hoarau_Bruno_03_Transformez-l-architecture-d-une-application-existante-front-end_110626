@@ -1,7 +1,7 @@
 import axios from 'axios'
 
 const client = axios.create({
-  baseURL: '/api',
+  baseURL: 'http://localhost:8080/api',
   withCredentials: true, // envoie le cookie de session PHP
   headers: { 'Content-Type': 'application/json' },
 })

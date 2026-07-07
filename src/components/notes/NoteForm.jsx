@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { createNoteThunk, fetchNotesThunk } from '../../store/slices/notesSlice'
 import { selectTags } from '../../store/slices/tagsSlice'
+import { Form, FormRow, Textarea, Button } from './NoteForm.styles'
 
 export default function NoteForm() {
   const dispatch = useDispatch()
@@ -21,14 +22,16 @@ export default function NoteForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit}>
+    <Form onSubmit={handleSubmit}>
       <h3>Nouvelle note</h3>
-      <textarea value={text} onChange={e => setText(e.target.value)} placeholder="Contenu de la note" required />
-      <select value={tagId} onChange={e => setTagId(e.target.value)} required>
-        <option value="">-- Choisir un tag --</option>
-        {tags.map(tag => <option key={tag.id} value={tag.id}>{tag.name}</option>)}
-      </select>
-      <button type="submit">Créer</button>
-    </form>
+      <FormRow>
+        <Textarea value={text} onChange={e => setText(e.target.value)} placeholder="Contenu de la note" required />
+        <select value={tagId} onChange={e => setTagId(e.target.value)} required>
+          <option value="">-- Choisir un tag --</option>
+          {tags.map(tag => <option key={tag.id} value={tag.id}>{tag.name}</option>)}
+        </select>
+      </FormRow>
+      <Button type="submit">Créer</Button>
+    </Form>
   )
 }
